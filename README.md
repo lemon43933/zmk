@@ -90,6 +90,7 @@ input-processors の変更例:
 ```dts
 input-processors =
     <&zip_xy_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>,
+    <&scroll_runtime_input_processor>,
     <&mouse_runtime_input_processor>;
 ```
 
