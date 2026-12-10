@@ -7,17 +7,23 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <behaviors/runtime-sensor-rotate.dtsi>
 
+// Q（長押しで ESC）。文字キーなので、280ms 押し続けたときだけ長押しにする
 &mt {
-    flavor = "balanced";
+    flavor = "tap-preferred";
+    tapping-term-ms = <280>;
     quick-tap-ms = <175>;
     require-prior-idle-ms = <150>;
 };
 
+// A・P・Space（長押しでレイヤー切り替え）
+// balanced: 押している間に別のキーを「押して離した」ときか、280ms 押し続けたときだけ長押しにする。
+// 速く打って次のキーと重なっただけ（A を先に離す）ならタップのまま
+// require-prior-idle-ms: 直前のキーから 150ms 以内に押したら、打っている途中としてタップにする
 &lt {
-    flavor = "hold-preferred";
-    tapping-term-ms = <200>;
+    flavor = "balanced";
+    tapping-term-ms = <280>;
     quick-tap-ms = <200>;
-    require-prior-idle-ms = <100>;
+    require-prior-idle-ms = <150>;
 };
 
 / {
