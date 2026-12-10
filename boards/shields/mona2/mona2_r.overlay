@@ -29,6 +29,14 @@
     scale-divisor = <5>;
 };
 
+/* カーソル移動の向き。スクロールの向きは変えずに、カーソルだけ X・Y とも反転する。
+ * DYA Studio のトラックボール設定からも変更できる。
+ */
+&mouse_runtime_input_processor {
+    x-invert;
+    y-invert;
+};
+
 &default_transform {
     col-offset = <6>;
 };
