@@ -25,7 +25,7 @@
     runtime_combo_defaults {
         compatible = "cormoran,runtime-combo-defaults";
 
-        // レイヤー番号: WIN=0 MAC=1 MANU_W=2 KIGOU_W=3 KIGOU_M=4 NUM_W=5 NUM_M=6 FN_W=7 FN_M=8 BLE_W=9 BLE_M=10
+        // レイヤー番号: WIN=0 MAC=1 MANU_W=2 KIGOU_W=3 KIGOU_M=4 NUM_W=5 NUM_M=6 FN_W=7 FN_M=8 BLE_W=9 BLE_M=10 MANU_M=11
         combo_left_click {
             display-name = "左クリック";
             key-positions = <17 18>;
@@ -42,14 +42,14 @@
             display-name = "Alt + Space";
             key-positions = <13 17>;
             bindings = <&kp LA(SPACE)>;
-            layers = <0 3 5 7 9>;
+            layers = <0 2 3 5 7 9>;
         };
 
         combo_cmd_space {
             display-name = "Command + Space";
             key-positions = <13 17>;
             bindings = <&kp LG(SPACE)>;
-            layers = <1 2 4 6 8 10>;
+            layers = <1 4 6 8 10 11>;
         };
     };
 
@@ -116,7 +116,7 @@
             display-name = "MAC";
             bindings = <
 &mt ESCAPE Q      &kp W             &kp E             &kp R             &kp T               &kp Y             &kp U             &kp I             &kp O             &lt 10 P
-&lt 2 A           &kp S             &kp D             &kp F             &kp G               &kp TAB           &kp H             &kp J             &kp K             &kp L             &kp SEMICOLON
+&lt 11 A          &kp S             &kp D             &kp F             &kp G               &kp TAB           &kp H             &kp J             &kp K             &kp L             &kp SEMICOLON
 &kp Z             &kp X             &kp C             &kp V             &kp B             &kp TILDE           &kp BACKSPACE     &kp N             &kp M             &kp COMMA         &kp PERIOD        &kp SLASH
 &kp LEFT_GUI      &kp LEFT_CONTROL  &kp LEFT_SHIFT    &lt 4 SPACE       &mkp LCLK         &mkp RCLK           &kp LEFT_ALT      &mo 6             &mkp MCLK
             >;
@@ -230,6 +230,20 @@
 &bt BT_SEL 0    &bt BT_SEL 1    &bt BT_SEL 2    &bt BT_SEL 3    &bt BT_SEL 4      &none           &none           &none           &none           &none           &studio_unlock
 &none           &none           &none           &none           &none           &none             &none           &none           &none           &none           &none           &bt BT_CLR
 &trans          &trans          &trans          &trans          &trans          &trans            &trans          &trans          &trans
+            >;
+
+            sensor-bindings = <&rsr_scroll>;
+        };
+
+        // MANU_W と同じ内容。MAC の A 長押しで入る
+        // 位置 26 は元のファームにあって今のファームにない割り当て。&none にしてある
+        manu_m {
+            display-name = "MANU_M";
+            bindings = <
+&none            &none            &none            &none            &none              &none            &none            &kp END          &none            &none
+&none            &kp HOME         &kp DELETE       &kp BACKSPACE    &none              &none            &kp LEFT_ARROW   &kp DOWN_ARROW   &kp UP_ARROW     &kp RIGHT_ARROW  &kp ENTER
+&none            &none            &none            &none            &none            &none              &none            &none            &none            &none            &none            &none
+&trans           &trans           &trans           &trans           &trans           &trans             &trans           &trans           &trans
             >;
 
             sensor-bindings = <&rsr_scroll>;
