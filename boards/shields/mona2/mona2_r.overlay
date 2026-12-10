@@ -17,14 +17,14 @@
 };
 
 /* スクロールの対象レイヤーと速度の初期値。DYA Studio から変更できる。
- * active-layers はレイヤー番号のビットマスク（0x600 = BLE_W と BLE_M。P を長押ししている間）。
+ * active-layers はレイヤー番号のビットマスク（0xC00 = BLE_W と BLE_M。P を長押ししている間）。
  */
 &scroll_runtime_input_processor {
     x-codes = <INPUT_REL_X>;
     y-codes = <INPUT_REL_Y>;
     xy-to-scroll-enabled;
     y-invert;
-    active-layers = <0x00000600>;
+    active-layers = <0x00000C00>;
     scale-multiplier = <1>;
     scale-divisor = <5>;
 };
