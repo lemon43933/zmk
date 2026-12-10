@@ -60,6 +60,22 @@ manifest:
     - name: zmk-feature-custom-settings
       remote: cormoran
       revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f # main
+    # DYA Studio の「デフォルトレイヤー」。接続先（USB / BLE プロファイル）や OS ごとにベースレイヤーを切り替える
+    # zmk-keyboard-dya2 と同じく codex/custom-rpc-rewrite ブランチを使う
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      revision: b25cb5b324da2d9bbc84e1877c775f5b2b7c6845 # codex/custom-rpc-rewrite
+    # default-layer が OS ごとの切り替えに使う
+    - name: zmk-feature-os-detection
+      remote: cormoran
+      revision: 3052679f645b8fc1997275c2eaa6b86bdd55ca01 # main
+    # DYA Studio の「コンボ」「マクロ」
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: d9490e7b5d41c516221d131241009e81740efcee # main
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: 38530962eb7061b60efcb98e84585cfb1f0cb6de # main
     - name: zmk-module-ble-management
       remote: cormoran
       revision: 57738cc4fc6ba80e82a7ac57741a0339cb186cd4 # main

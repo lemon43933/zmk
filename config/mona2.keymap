@@ -1,6 +1,7 @@
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 
 #include <behaviors.dtsi>
+#include <behaviors/runtime_macro.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
@@ -20,28 +21,32 @@
 };
 
 / {
-    combos {
-        compatible = "zmk,combos";
-        timeout-ms = <50>;
+    // DYA Studio から編集できるコンボの初期値。Studio で書き換えると、そちらが優先される
+    runtime_combo_defaults {
+        compatible = "cormoran,runtime-combo-defaults";
 
         // レイヤー番号: WIN=0 MAC=1 MANU_W=2 KIGOU_W=3 KIGOU_M=4 NUM_W=5 NUM_M=6 FN_W=7 FN_M=8 BLE_W=9 BLE_M=10
         combo_left_click {
+            display-name = "左クリック";
             key-positions = <17 18>;
             bindings = <&mkp LCLK>;
         };
 
         combo_right_click {
+            display-name = "右クリック";
             key-positions = <18 19>;
             bindings = <&mkp RCLK>;
         };
 
         combo_alt_space {
+            display-name = "Alt + Space";
             key-positions = <13 17>;
             bindings = <&kp LA(SPACE)>;
             layers = <0 3 5 7 9>;
         };
 
         combo_cmd_space {
+            display-name = "Command + Space";
             key-positions = <13 17>;
             bindings = <&kp LG(SPACE)>;
             layers = <1 2 4 6 8 10>;
